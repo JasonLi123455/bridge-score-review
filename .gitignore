@@ -1,0 +1,31 @@
+# Local scoring sessions, original templates and exports
+/drafts/
+/runtime/
+*.xls
+*.xlsx
+*.xlsm
+*.pbn
+*.pdf
+*.zip
+*.json
+!dist/vendor/paddle/char-dict.json
+!dist/vendor/paddle/ppocrv6-tiny-dict.json
+!examples/demo.json
+*.jpg
+*.jpeg
+*.png
+!docs/demo.png
+*.webp
+*.heic
+*.exe
+*.log
+启动日志.txt
+.env
+.env.*
+node_modules/
+.DS_Store
+Thumbs.db
+# Legacy OCR engine unused by the two current recognition paths
+/dist/vendor/eng.traineddata
+/dist/vendor/ocr-worker.min.js
+/dist/vendor/tess*

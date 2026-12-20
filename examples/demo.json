@@ -1,0 +1,129 @@
+{
+  "title": "周末双人赛 · 示例场次",
+  "boardCount": 4,
+  "tableCount": 3,
+  "format": "imp",
+  "mode": "mean",
+  "trimThreshold": 3,
+  "roster": {
+    "1": {
+      "N": "N1",
+      "S": "S1",
+      "E": "E1",
+      "W": "W1"
+    },
+    "2": {
+      "N": "N2",
+      "S": "S2",
+      "E": "E2",
+      "W": "W2"
+    },
+    "3": {
+      "N": "N3",
+      "S": "S3",
+      "E": "E3",
+      "W": "W3"
+    }
+  },
+  "rows": [
+    {
+      "table": 1,
+      "board": 1,
+      "declarer": "N",
+      "contract": "4S",
+      "lead": "HX",
+      "result": "=",
+      "writtenScore": "400"
+    },
+    {
+      "table": 1,
+      "board": 2,
+      "declarer": "W",
+      "contract": "3NT",
+      "lead": "S5",
+      "result": "+1",
+      "writtenScore": "-430"
+    },
+    {
+      "table": 1,
+      "board": 3,
+      "declarer": "S",
+      "contract": "2H",
+      "lead": "C3",
+      "result": "+1",
+      "writtenScore": "140"
+    },
+    {
+      "table": 1,
+      "board": 4,
+      "declarer": "E",
+      "contract": "4DX",
+      "lead": "D2",
+      "result": "-1",
+      "writtenScore": "200"
+    },
+    {
+      "table": 2,
+      "board": 1,
+      "declarer": "S",
+      "contract": "3NT",
+      "lead": "H6",
+      "result": "=",
+      "writtenScore": "400"
+    },
+    {
+      "table": 2,
+      "board": 2,
+      "declarer": "E",
+      "contract": "3NT",
+      "lead": "SQ",
+      "result": "=",
+      "writtenScore": "-400"
+    },
+    {
+      "table": 2,
+      "board": 3,
+      "declarer": "N",
+      "contract": "2H",
+      "lead": "CX",
+      "result": "+1",
+      "writtenScore": "140"
+    },
+    {
+      "table": 2,
+      "board": 4,
+      "declarer": "W",
+      "contract": "3D",
+      "lead": "H7",
+      "result": "=",
+      "writtenScore": "-110"
+    },
+    {
+      "table": 3,
+      "board": 1,
+      "declarer": "N",
+      "contract": "4S",
+      "lead": "H4",
+      "result": "-1",
+      "writtenScore": "-50"
+    },
+    {
+      "table": 3,
+      "board": 2,
+      "declarer": "W",
+      "contract": "3NT",
+      "lead": "S3",
+      "result": "-1",
+      "writtenScore": "50"
+    },
+    {
+      "table": 3,
+      "board": 3,
+      "declarer": "",
+      "contract": "AP",
+      "lead": "",
+      "result": "",
+      "writtenScore": ""
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+Bridge specialist handwriting models / 桥牌专项手写辅助模型
+
+The four ONNX files are the original V100 pilot trained specifically for this bridge scoring project. Each small convolutional model reads one semantic field from an ink-positive 40×96 cell. It provides auxiliary confidence and handwriting predictions alongside PP-OCRv5 and PP-OCRv6. The original dual-model reading and hard scoring checks remain authoritative for the review workflow.
+
+Public training data attribution:
+Prat, F., Castro, M., Llorens, D., Marzal, A., & Vilar, J. (2008). UJI Pen Characters (Version 2) [Dataset]. UCI Machine Learning Repository.
+https://doi.org/10.24432/C5FG8S
+https://archive.ics.uci.edu/dataset/177/uji%2Bpen%2Bcharacters%2Bversion%2B2
+License: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+Adaptations: the 40 official training writers' pen trajectories were rendered into synthetic bridge notation cells, combined with generated punctuation and blank/grid variations, normalized, and augmented. Each field used 4,500 synthetic training cells. Official test writers were excluded from training.
+
+Local training data: cropped result cells and annotated labels from 13 project-provided bridge club development sheets (weeks 2, 4 and 14). Twelve other historical sheets were reserved for evaluation. Participant names and original photos are not bundled with these assets; no separate public license is asserted for the local samples.
+
+SHA-256 of shipped ONNX assets:
+contract.onnx C05D63D6650769692AE9061DA77EC1595ED8CF36AE6FB21E201C2DFA9BC540AA
+declarer.onnx 2BE28AC70566240B70AB97AE94218ADA43913A579239DC212B8E4B71623D276B
+lead.onnx 930A102676455976F7C77A1341585FE474C3520FB98167CB8385C2DE4856BA3C
+result.onnx F45260E3971A79B7F2EBBFA78A3102B695B27BD626B8D0EC284D895E35628C0A

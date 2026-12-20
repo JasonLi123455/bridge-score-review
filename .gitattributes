@@ -1,0 +1,15 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.wasm binary
+*.onnx binary
+*.ttf binary
+*.png binary
+dist/vendor/** linguist-vendored
+dist/vendor/**/*.txt -text
+dist/vendor/*.txt -text
+dist/*.js linguist-vendored=false
+dist/*.mjs linguist-vendored=false
+dist/*.css linguist-vendored=false
+dist/*.html linguist-vendored=false
+dist/vendor/**/*.onnx binary
+dist/vendor/**/*.wasm binary

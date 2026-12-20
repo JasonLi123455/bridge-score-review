@@ -1,0 +1,12 @@
+Double Dummy Solver for bridge score sheet review
+
+dds.mjs is the unmodified WebAssembly loader from bridge-dds 1.4.0
+(package/dist/lib/dds.js, with a .mjs filename for browser module loading).
+
+Bridge DDS JS by Christopher Book, Apache License 2.0.
+https://github.com/bookchris/bridge-dds-js/tree/23c72429f5cb382d0f8805ea1ac44658c1116006
+https://registry.npmjs.org/bridge-dds/-/bridge-dds-1.4.0.tgz
+
+The embedded solver uses Bo Haglund and Soren Hein's DDS, Apache License 2.0,
+with the WebAssembly build from the DDS revision pinned by bridge-dds.
+https://github.com/ed2k/dds/tree/8fdbe384fb4ee3eb837aa726578e1730494251fe

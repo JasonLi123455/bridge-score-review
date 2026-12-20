@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123c38">
+  <meta name="description" content="拍摄桥牌计分表、核对成绩、计算 IMP 或 MP。">
+  <title>桥协周常计分</title>
+  <link rel="stylesheet" href="style.css?v=7">
+  <script defer src="scoring.js?v=3"></script>
+  <script defer src="photo-grid.js?v=8"></script>
+  <script defer src="photo-editor.js?v=2"></script>
+  <script defer src="ocr.js?v=9"></script>
+  <script defer src="bridge-logic.js?v=3"></script>
+  <script defer src="reports.js?v=3"></script>
+  <script defer src="archive.js?v=4"></script>
+  <script defer src="app.js?v=8"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <span class="brand-mark" aria-hidden="true">♣</span>
+      <div class="brand"><h1>桥协周常计分</h1><p>拍照录入 · 核验 · 导出</p></div>
+      <button type="button" class="button header-button" id="new-session">新建场次</button>
+    </div>
+  </header>
+  <main class="shell workspace">
+    <div class="columns">
+      <aside aria-label="场次与导出">
+        <section class="panel settings" aria-labelledby="session-title">
+          <h2 id="session-title">场次</h2>
+          <label for="title">名称</label>
+          <input id="title" type="text" maxlength="80" placeholder="例如 第 14 周周常">
+          <div class="split">
+            <label>桌数 <input id="table-count" type="number" inputmode="numeric" min="1" max="8"></label>
+            <label>纸表行数 <input id="board-count" type="number" inputmode="numeric" min="1" max="24"></label>
+          </div>
+          <div class="session-options">
+            <p class="hint" id="settings-summary"></p>
+            <button type="button" class="button secondary" id="open-settings" aria-haspopup="dialog">设置</button>
+          </div>
+          <div class="draft-actions">
+            <button type="button" class="text-button" id="save-draft">下载草稿</button>
+            <label class="text-button file-label" for="load-draft">打开草稿</label>
+            <input id="load-draft" type="file" accept=".json,application/json" class="visually-hidden">
+          </div>
+          <div id="shared-controls" hidden>
+            <button type="button" class="button secondary full" id="share-draft">生成共享草稿链接</button>
+          </div>
+          <p id="save-status" class="hint status" role="status">草稿自动保存于此浏览器。</p>
+        </section>
+        <section class="panel export" aria-labelledby="export-title">
+          <h2 id="export-title">导出</h2>
+          <p class="hint" id="export-status">核验全部录入桌后可导出。</p>
+          <button class="button primary full" id="export-native" type="button" disabled>下载三份文件（ZIP）</button>
+          <div class="report-buttons">
+            <button class="button secondary full" id="export-datum" type="button" disabled>Datum PDF</button>
+            <button class="button secondary full" id="export-comparison" type="button" disabled>逐副对比 PDF</button>
+          </div>
+          <p class="hint" id="native-status"></p>
+        </section>
+      </aside>
+      <section class="panel entry" aria-labelledby="entry-title">
+        <div class="entry-heading">
+          <div>
+            <h2 id="entry-title">成绩核验</h2>
+            <p class="hint" id="review-summary"></p>
+          </div>
+          <div class="actions">
+            <label class="button secondary file-label" for="take-photo">拍照</label>
+            <input class="visually-hidden" id="take-photo" type="file" accept="image/*" capture="environment">
+            <label class="button secondary file-label" for="choose-photo">选照片（可多选）</label>
+            <input class="visually-hidden" id="choose-photo" type="file" accept="image/*" multiple>
+          </div>
+        </div>
+        <p class="hint" id="batch-progress" role="status" hidden></p>
+        <nav id="tables" class="table-tabs" aria-label="选择桌号"></nav>
+        <div class="active-table">
+          <div class="table-title"><h3 id="table-title"></h3><span id="table-state" class="chip"></span></div>
+          <div id="roster" class="roster"></div>
+          <div id="photo-actions" class="photo-actions" hidden>
+            <button type="button" class="button secondary" id="open-photo">照片编辑</button>
+            <span class="hint" id="photo-label"></span>
+            <span class="hint" id="photo-issue" hidden></span>
+          </div>
+          <p class="hint" id="row-help">空行表示未打。全不叫请填 AP。手写分可留空，填负数表示东西得分。</p>
+          <div class="priority-controls"><p class="hint" id="priority-count"></p>
+            <button type="button" class="button secondary" id="priority-filter" aria-pressed="false">只看优先项</button>
+          </div>
+          <div class="list-heading" aria-hidden="true">
+            <span>副</span><span>局况</span><span>庄家</span><span>定约</span><span>首攻</span><span>结果</span><span>手写分</span><span>南北净分</span>
+          </div>
+          <div id="rows" class="score-list" aria-describedby="row-help"></div>
+          <div class="review-footer">
+            <p class="hint" id="table-review-note"></p>
+            <button type="button" class="button primary" id="confirm-table">确认本桌（含空行）</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section class="panel summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">Datum 与 IMP 预览</h2>
+      <div class="table-scroll" id="standings"></div>
+    </section>
+  </main>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-heading">
+      <h2 id="settings-title">设置</h2>
+      <button type="button" class="button secondary" id="close-settings">完成</button>
+    </div>
+    <div class="settings-fields">
+      <div class="split">
+        <label>赛制
+          <select id="scoring-format">
+            <option value="imp">IMP</option>
+            <option value="mp">MP</option>
+          </select>
+        </label>
+        <label>Datum 计算方式
+          <select id="mode" aria-describedby="mode-hint">
+            <option value="mean">平均</option>
+            <option value="trim">自适应</option>
+          </select>
+        </label>
+      </div>
+      <label id="trim-setting" hidden>自适应阈值（有效结果数）
+        <input id="trim-threshold" type="number" inputmode="numeric" min="3" step="1" aria-describedby="mode-hint">
+      </label>
+      <p class="hint" id="mode-hint"></p>
+      <p class="settings-error" id="threshold-status" role="status" hidden></p>
+      <div>
+        <div class="pbn-actions">
+          <label class="button secondary file-label" for="pbn-file">选择 PBN</label>
+          <input id="pbn-file" type="file" accept=".pbn" class="visually-hidden" aria-describedby="pbn-status">
+          <button type="button" class="text-button" id="remove-pbn" hidden>移除 PBN</button>
+        </div>
+        <p class="hint" id="pbn-status" aria-live="polite"></p>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="photo-dialog" aria-labelledby="photo-title">
+    <div class="dialog-heading">
+      <div><h2 id="photo-title">照片编辑</h2><p id="photo-step" class="hint">框住 1–24 副，从定约左边到东西分右边。</p></div>
+      <button class="button secondary" id="close-photo" type="button">返回</button>
+    </div>
+    <div class="photo-tools">
+      <div class="photo-toolset" role="group" aria-label="缩放照片">
+        <button class="button secondary" id="photo-overview" type="button">全图</button>
+        <button class="button secondary" id="photo-region" type="button">成绩区</button>
+        <button class="button secondary zoom-button" id="photo-minus" type="button" aria-label="缩小">−</button>
+        <output id="photo-zoom" aria-label="缩放比例">100%</output>
+        <button class="button secondary zoom-button" id="photo-plus" type="button" aria-label="放大">+</button>
+      </div>
+      <div class="photo-toolset" role="group" aria-label="放大指定角点">
+        <button class="button secondary" data-corner-focus type="button">左上</button>
+        <button class="button secondary" data-corner-focus type="button">右上</button>
+        <button class="button secondary" data-corner-focus type="button">右下</button>
+        <button class="button secondary" data-corner-focus type="button">左下</button>
+        <label class="photo-snap"><input id="photo-snap" type="checkbox" checked> 吸附表格线</label>
+      </div>
+    </div>
+    <div id="photo-viewport" aria-describedby="photo-step">
+      <div class="photo-frame" id="photo-frame">
+        <img id="photo-image" alt="该桌计分纸照片" draggable="false">
+        <svg class="photo-overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <polygon id="photo-quad"></polygon>
+          <g id="photo-guides"></g>
+        </svg>
+        <button class="photo-corner tl" data-corner="0" type="button" aria-label="左上角">1</button>
+        <button class="photo-corner tr" data-corner="1" type="button" aria-label="右上角">2</button>
+        <button class="photo-corner br" data-corner="2" type="button" aria-label="右下角">3</button>
+        <button class="photo-corner bl" data-corner="3" type="button" aria-label="左下角">4</button>
+      </div>
+      <canvas id="photo-loupe" width="116" height="116" aria-hidden="true" hidden></canvas>
+    </div>
+    <div class="dialog-actions photo-actions-bar">
+      <button class="button secondary" id="rotate-photo" type="button" aria-label="顺时针旋转" title="顺时针旋转">旋转</button>
+      <button class="button secondary" id="find-grid" type="button">自动定位</button>
+      <button class="button secondary" id="reset-corners" type="button" aria-label="重置角点" title="重置角点">重置</button>
+      <button class="button secondary" id="save-grid" type="button" aria-label="定位后手录" title="定位后手录">手录</button>
+      <button class="button primary" id="run-ocr" type="button">重新识别此桌</button>
+    </div>
+    <p id="ocr-progress" class="hint" role="status"></p>
+  </dialog>
+  <dialog id="row-dialog">
+    <div class="dialog-heading">
+      <h2 id="row-photo-title">原图</h2><button class="button secondary" id="close-row-photo" type="button">返回</button>
+    </div>
+    <img id="row-photo-image" alt="该副的原始字迹">
+    <p id="row-photo-text" class="hint"></p>
+    <details id="row-photo-details" hidden><summary>识别细节</summary><p class="hint" id="row-photo-details-text"></p></details>
+    <div id="row-photo-fields" class="photo-fields"></div>
+    <p id="row-photo-score" role="status" class="hint"></p>
+    <div class="dialog-actions">
+      <button class="button secondary" id="previous-row" type="button">上一副</button>
+      <button class="button primary" id="next-row" type="button">下一副</button>
+    </div>
+  </dialog>
+  <dialog id="share-dialog">
+    <div class="dialog-heading">
+      <h2>共享草稿</h2><button class="button secondary" id="close-share" type="button">关闭</button>
+    </div>
+    <p class="hint">在同一网络的手机或电脑上打开此链接，即可接着核验。</p>
+    <label for="share-link">链接</label><input id="share-link" type="text" readonly>
+    <div class="dialog-actions"><button class="button primary" type="button" id="copy-share">复制链接</button></div>
+    <p id="share-status" class="hint" role="status"></p>
+  </dialog>
+  <div id="notice" class="notice" role="status" hidden></div>
+</body>
+</html>
