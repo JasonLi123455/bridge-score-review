@@ -15,6 +15,7 @@
 *.jpeg
 *.png
 !docs/demo.png
+!docs/bridge-ocr-demo.png
 *.webp
 *.heic
 *.exe
